@@ -1,0 +1,32 @@
+{
+  "name": "raincheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Weather cover on Solana: buy protection against a dry week or a heat wave, priced by the PREDICT pm-AMM and settled from public weather data anyone can recompute.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test test/",
+    "odds:build": "node scripts/build-odds.cjs",
+    "odds:fetch-history": "node scripts/build-odds.cjs --refetch",
+    "fair": "node scripts/fair-value.cjs",
+    "settle:dry-run": "node scripts/settle-dry-run.cjs",
+    "devnet:setup": "node scripts/setup-devnet.cjs",
+    "keeper": "node scripts/keeper.cjs"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "@wallet-standard/app": "^1.1.1",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+# keypairs never go in git
+*-wallet.json
+keys/
+# raw 30-year history is large and re-fetchable with `npm run odds:fetch-history`
+data/history/
+.DS_Store
+.next/
+next-env.d.ts

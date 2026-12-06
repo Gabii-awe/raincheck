@@ -1,0 +1,192 @@
+{
+  "cluster": "devnet",
+  "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "markets": {
+    "57o9Rs2RkpVTNZDCRAXj7DrMQGpDPcfFEPhy9h25aPCh": {
+      "id": "lilongwe-dry-2026-12-07",
+      "marketId": 218329883958302,
+      "threshold": 10,
+      "initialPriceBps": 2778,
+      "seedTusd": 500,
+      "closeTs": 1797199200,
+      "openedTx": "3JA9j5awzCiZEimU1qnG3NtnQpeVnw3nU9Z3TwLnZr7aFwkgUcNVNxFaRmtz9LhJj9VNDrYQqdQL61fPwrdzj7Fc",
+      "demo": false,
+      "resolved": null
+    },
+    "HtyDGSnNxadzzJtVVeruDCHcxbT1qd4dTrA1SboM5z8W": {
+      "id": "lilongwe-heat-2026-12-07",
+      "marketId": 150029584284709,
+      "threshold": 31.4,
+      "initialPriceBps": 1000,
+      "seedTusd": 500,
+      "closeTs": 1797199200,
+      "openedTx": "3C3dFMjtt4Z3mNMSm6ceLXvhszw7bvEsYU3gpHXjxdA7FDigYbzTA39WjytzF4LnNH7bQbQnFC4fYqPXpYHtDesh",
+      "demo": false,
+      "resolved": null
+    },
+    "D5bzfvDH1JXPPDLR8wr7AWU9DQ56KrA4cGLYHAVXzwCb": {
+      "id": "lilongwe-dry-2026-12-14",
+      "marketId": 274186762116189,
+      "threshold": 10,
+      "initialPriceBps": 1600,
+      "seedTusd": 500,
+      "closeTs": 1797804000,
+      "openedTx": "cCgmMRMn78RYLK3DQBox39F8bynKUknZWEi4JsMmaoay7RomWi86X1EtuC4u368LEXuFb2fUd2NHvDYhXVYNzpe",
+      "demo": false,
+      "resolved": null
+    },
+    "D7sbFn3wyLUF3zr5Mmsidyt5BRGrB4F9Ua57MrXJYwvk": {
+      "id": "lilongwe-heat-2026-12-14",
+      "marketId": 146555736084365,
+      "threshold": 31.2,
+      "initialPriceBps": 978,
+      "seedTusd": 500,
+      "closeTs": 1797804000,
+      "openedTx": "3hz39iFX5g9USHFSva9E1QfhWZQ4BUTNCegELJEsHhLpozUE6u9BJSP4igx96BLnGs5CvFeQV1QitEDxF5dVxmgr",
+      "demo": false,
+      "resolved": null
+    },
+    "ArvaDwYnXVSVdsvdnk6yjLBncPF6AsdMg7ZDChvG1bBN": {
+      "id": "harare-dry-2026-12-07",
+      "marketId": 91081346553113,
+      "threshold": 10,
+      "initialPriceBps": 1733,
+      "seedTusd": 500,
+      "closeTs": 1797199200,
+      "openedTx": "3W572t1e2JZy5rhDHNJ2c2itdn2NCsXxTiV5NT9ZmYELctV6TDmv12AxVQCa7zeEtyKayEgex1WZXzCu9CCpaF6w",
+      "demo": false,
+      "resolved": null
+    },
+    "BnwddJm9oCAkAHERzdbH8uG4HmAPNiEXe1gXpXiFbhyt": {
+      "id": "harare-heat-2026-12-07",
+      "marketId": 153859492104129,
+      "threshold": 29.5,
+      "initialPriceBps": 1000,
+      "seedTusd": 500,
+      "closeTs": 1797199200,
+      "openedTx": "39rEcrUEHEYtpDhGJuqPigBkfGHwzbSvYNzAzs6BMGujhgvVyBpmnjopR67xZAdwrMyqePFcNQjKNWoJrbvCcHLp",
+      "demo": false,
+      "resolved": null
+    },
+    "GVEy2CufpFs5H6vGSnoUjSq3cf5gHRJAYgZusjGgmoz6": {
+      "id": "harare-dry-2026-12-14",
+      "marketId": 161209704844815,
+      "threshold": 10,
+      "initialPriceBps": 1244,
+      "seedTusd": 500,
+      "closeTs": 1797804000,
+      "openedTx": "48h81Eh19vu4t5pCCAxLtq1DCuyGis4DzHrajaq2afT95Bdi8zGUDvCBa8TikR7Lks7ew1gfZe6vcfFdVVoMX54Y",
+      "demo": false,
+      "resolved": null
+    },
+    "C47ThV717cuCMNK6uqDtBJkLdUaZpHr6mUYcGGso2um8": {
+      "id": "harare-heat-2026-12-14",
+      "marketId": 83644198576631,
+      "threshold": 27.4,
+      "initialPriceBps": 1000,
+      "seedTusd": 500,
+      "closeTs": 1797804000,
+      "openedTx": "4RMsNmQhUiqwwx889Mkkz8JP7xNYTd1a2JwXpECDQjALsocM2QJNV5NtjrfVQLCEE2Vbk3HhTRrFZc5e3dokiv8Y",
+      "demo": false,
+      "resolved": null
+    },
+    "HUAHzFxvaF7Rs2vfzJJbEC3Wk9v2KGAdQvDxoqqSpGNc": {
+      "id": "lusaka-dry-2026-12-07",
+      "marketId": 598243342876,
+      "threshold": 10,
+      "initialPriceBps": 1333,
+      "seedTusd": 500,
+      "closeTs": 1797199200,
+      "openedTx": "5CH4ZCUUCa55RZ2MT8HJc4WuQfKzBpgjoYwPtyzZurFtXQih9mdbXNkPRMP7XqRqKyjkyEh4uSqLu6163yonzwzA",
+      "demo": false,
+      "resolved": null
+    },
+    "F32dxwYrPapxR8hwqMFBQ97UKD8H57uDNkAtPSMcGx9B": {
+      "id": "lusaka-heat-2026-12-07",
+      "marketId": 200598688204095,
+      "threshold": 31.1,
+      "initialPriceBps": 956,
+      "seedTusd": 500,
+      "closeTs": 1797199200,
+      "openedTx": "5XBGDU26tg1msvDUuyEVS5y7ZmB671xT5TuLPma2f9NLed9uFhdt9PZvFkebBkgHfRxeWdefu5mP8QjvHHSsYtnL",
+      "demo": false,
+      "resolved": null
+    },
+    "5GNz32QZih1SXeetMHQofonQSUVG688HkzFAYTmZL6w7": {
+      "id": "lusaka-dry-2026-12-14",
+      "marketId": 223953098274665,
+      "threshold": 10,
+      "initialPriceBps": 600,
+      "seedTusd": 500,
+      "closeTs": 1797804000,
+      "openedTx": "5JyNRjuLMmzG4ryWMoN3xXNPW9vmjyHgXPYhH3STenqXxjz96UmWDkQyTUxsfv16919ozQezfWWCvzEReE3EEFPx",
+      "demo": false,
+      "resolved": null
+    },
+    "8azPrpWYmZAKgJ2rTYsnKztTwQiDmqj59VBKK7BKpvzw": {
+      "id": "lusaka-heat-2026-12-14",
+      "marketId": 71559551112247,
+      "threshold": 28.9,
+      "initialPriceBps": 1000,
+      "seedTusd": 500,
+      "closeTs": 1797804000,
+      "openedTx": "3xYAKDRc3z5uRq7H6YunCaHHpN2hKZTHixWMktzEfV9NcHfg3inLB6Rqbj98HoSBQNxWzwkVQTRGY7mCzXEzpmkE",
+      "demo": false,
+      "resolved": null
+    },
+    "EnEAZ8qVp2Di38P53uukbnKKUnT8mW9y9pp894f5yXcq": {
+      "id": "lilongwe-dry-2026-11-23",
+      "marketId": 111632446554562,
+      "threshold": 10,
+      "initialPriceBps": 5133,
+      "seedTusd": 500,
+      "closeTs": 1796581496,
+      "openedTx": "2WJsrMkKJGYhVd2EiLSxJMVXYfXaseoWWh3BPKH3zvcc5j3pXVPjWBDnPfzdXFmaDnZBhMBgKRbWHHWyDu9Ndfjv",
+      "demo": true,
+      "resolved": {
+        "outcome": "yes",
+        "value": 2.9,
+        "sha256": "30535767987857922d5b6a688802e9c2c6969dbee0e2cd7df8ec54eec8a34305",
+        "tx": "2voMvE5mzJveQY1wDEaEmxQbBo57ykiCEmEYFTxd9p47GhruaSKs4qFKeYLDDxhNeG7MhiqoSztV7UzZ3SC7STTU",
+        "at": "2026-12-06T18:25:11.828Z"
+      }
+    },
+    "F16n7fpPKgE3v5xdhxKdyoiBGD48bPv9cjE9c3G7boku": {
+      "id": "lilongwe-dry-2026-11-23",
+      "marketId": 80454271189987,
+      "threshold": 10,
+      "initialPriceBps": 5133,
+      "seedTusd": 500,
+      "closeTs": 1796581940,
+      "openedTx": "5z7jfUVx9PGD3pFZeFcSH5JPpFRzPBVNZJq4WV3n6qhCTE5xSujCLwic419b74oykGTcwYi5SXf2WZW4DgzWaaJm",
+      "demo": true,
+      "resolved": {
+        "outcome": "yes",
+        "value": 2.9,
+        "sha256": "30535767987857922d5b6a688802e9c2c6969dbee0e2cd7df8ec54eec8a34305",
+        "tx": "2tMRaRNR98fbqU4j7chaJG6phtEjMKioXwEtYV8CyTRTkaW29qPE55CneYSpSYKbGbtLrWceDWs2VFdspHapWzVJ",
+        "at": "2026-12-06T18:33:18.984Z"
+      }
+    },
+    "J1WcckuvtqVMBKcCzrKLzzrkYsZ56bbRdi31khW77sFu": {
+      "id": "lilongwe-dry-2026-11-23",
+      "marketId": 1697506551016,
+      "threshold": 10,
+      "initialPriceBps": 5133,
+      "seedTusd": 500,
+      "closeTs": 1796581978,
+      "openedTx": "29KsVAvTkKRmsRuQhK1k7UGasAMhRsSbYn9JKvfVtnpFocRGRFVoCKkM6GdHdeJhCApMfUsxqRCnaXhy4amXNYZ6",
+      "demo": true,
+      "resolved": {
+        "outcome": "yes",
+        "value": 2.9,
+        "sha256": "30535767987857922d5b6a688802e9c2c6969dbee0e2cd7df8ec54eec8a34305",
+        "tx": "2xVoxESkiw9r7n8j8hyVvt7SSxSTPcaqDkZwjb6sNoqTuYwNTKJm8NXPiR7ArtY9gkGDYtavukAU82etC76mhsyp",
+        "at": "2026-12-06T18:33:19.982Z"
+      }
+    }
+  },
+  "keeper": "7DCSDrErcjPSj52y5VJAA5z5X14g6excCfUQL8e91EJ3",
+  "collateralMint": "ApRiFwBqBaCMdyfJG1aoLy3jQ3nujFqiV32CE3LzwtsD",
+  "collateralSymbol": "tUSD"
+}
