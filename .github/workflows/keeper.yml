@@ -49,6 +49,11 @@ jobs:
             echo "::error::Add the KEEPER_SECRET repository secret (Settings → Secrets and variables → Actions)"
             exit 1
           fi
+          node -e '
+            const want = require("./data/devnet.json").keeper;
+            const got = require("./lib/chain.cjs").loadKeypair().publicKey.toBase58();
+            if (got !== want) { console.log(`::error::KEEPER_SECRET is the key of ${got}, not the keeper ${want}`); process.exit(1); }
+            console.log(`key ok: ${got}`);'
 
       - name: Keeper balance and markets
         run: node scripts/keeper.cjs status
