@@ -17,6 +17,17 @@ async function call(path, body) {
   return json;
 }
 
+// The server runs as several copies, each caching the market list for a few
+// seconds, so a poll can answer with an older view than the page already has.
+// Keep the newer one: a later market, or the same market further along.
+const RANK = { none: 0, open: 1, closed: 2, settled: 3 };
+function newer(prev, next) {
+  if (!prev?.address) return next;
+  if (!next.address) return next.now - prev.endTs > 30 * 60 ? next : prev;
+  if (next.address !== prev.address) return next.startTs >= prev.startTs ? next : prev;
+  return RANK[next.phase] >= RANK[prev.phase] ? next : { ...prev, now: next.now };
+}
+
 const mmss = (s) => {
   s = Math.max(0, Math.ceil(s));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -92,7 +103,7 @@ export default function DemoClient({ initial }) {
     try {
       const next = await call("demo");
       setSkew(next.now - Date.now() / 1000);
-      setS(next);
+      setS((prev) => newer(prev, next));
     } catch {}
   }, []);
 
