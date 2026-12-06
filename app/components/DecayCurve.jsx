@@ -16,8 +16,8 @@ export default function DecayCurve({ height = 150 }) {
     <svg className="decay" viewBox={`0 0 ${W} ${height}`} role="img" aria-label="Pool depth falls with the square root of time left">
       <defs>
         <linearGradient id="decay-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#7cc4ff" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#7cc4ff" stopOpacity="0" />
+          <stop offset="0" stopColor="#ff6b35" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#ff6b35" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={area} fill="url(#decay-fill)" />

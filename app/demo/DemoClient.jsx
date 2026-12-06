@@ -42,8 +42,8 @@ function Clock({ left, total }) {
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <defs>
           <linearGradient id="clock-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#a6f7d2" />
-            <stop offset="1" stopColor="#4cc8ff" />
+            <stop offset="0" stopColor="#ff8a5c" />
+            <stop offset="1" stopColor="#d8431a" />
           </linearGradient>
         </defs>
         <circle cx="100" cy="100" r={r} className="clock-track" />
