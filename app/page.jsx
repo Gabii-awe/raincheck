@@ -97,8 +97,8 @@ export default async function Home() {
             <a className="btn btn-lg btn-glow" href="#markets">
               See this week’s cover
             </a>
-            <Link className="btn btn-lg btn-ghost" href="/check">
-              Check a past result
+            <Link className="btn btn-lg btn-ghost" href="/demo">
+              Watch a week settle in 6 min
             </Link>
           </div>
         </div>

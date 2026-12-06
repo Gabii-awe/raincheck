@@ -40,7 +40,7 @@ function Head({ m }) {
 }
 
 // Buy cover: build on the server, show the exact quote, then sign and send.
-function BuyBox({ m, amount, lineText }) {
+export function BuyBox({ m, amount, lineText }) {
   const w = useWallet();
   const [step, setStep] = useState({ s: "idle" });
   const address = m.onchain?.address;

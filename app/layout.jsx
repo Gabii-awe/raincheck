@@ -43,7 +43,13 @@ export default function RootLayout({ children }) {
             </Link>
             <nav className="nav">
               <Link href="/#markets">Markets</Link>
-              <Link href="/check">Check a result</Link>
+              <Link href="/demo">
+                <span className="nav-long">Watch it settle</span>
+                <span className="nav-short">Demo</span>
+              </Link>
+              <Link href="/check" className="nav-check">
+                Check a result
+              </Link>
               <span className="net-pill">
                 <i /> Devnet
               </span>

@@ -68,6 +68,17 @@ Visitors connect Phantom, Solflare or Backpack on devnet, or press **Use a test 
 3. The wallet signs as the trader and `/api/submit` forwards it. The relay only forwards a transaction that still carries a valid keeper signature, so the keeper can only pay for messages it built. An unsigned or edited transaction is refused.
 4. **Claim**: after settlement, `/api/claim` builds `claimWinnings` the same way, from the wallet panel.
 
+### Watch it settle (`/demo`)
+
+Real weeks settle the Monday after they end, so the demo page replays one in six minutes ([app/demo/DemoClient.jsx](app/demo/DemoClient.jsx), [lib/demo.cjs](lib/demo.cjs)):
+
+1. Anyone can open a 6-minute market on Lilongwe Nov 23–29, a week that already happened. It starts at the 30-year odds (51%) with 500 tUSD in the pool. One demo market runs at a time and every visitor shares it, which caps the keeper's SOL spend.
+2. Visitors buy cover through the same relay as the real markets.
+3. When the clock runs out, the page asks `/api/demo/settle`. Anyone may trigger it, because the outcome comes from Open-Meteo, not from the caller. The keeper writes the memo and `resolveMarket` in one transaction.
+4. The page shows the proof with **Recompute** (your browser refetches and rehashes the week), then **Claim**.
+
+The app reads markets straight from the chain (every market whose authority is the keeper), so it needs no state file and also sees markets opened from another machine ([lib/relay.cjs](lib/relay.cjs)).
+
 ### Web app
 
 ```bash
@@ -106,8 +117,9 @@ Two fetches a few seconds apart gave the same sha256.
 | [lib/forecast.cjs](lib/forecast.cjs) | Forecast odds: measured days + 31 ensemble runs |
 | [lib/markets.cjs](lib/markets.cjs) | Open markets for the app, grouped by week, with cached forecasts |
 | [lib/keeper.cjs](lib/keeper.cjs) | Which markets to open and settle, and when |
-| [lib/relay.cjs](lib/relay.cjs) | Fee-payer relay: quotes, buy and claim transactions, submit checks, faucet, account view |
-| [app/api/](app/api) | `faucet`, `buy`, `claim`, `submit`, `account`, `prices` routes over the relay |
+| [lib/relay.cjs](lib/relay.cjs) | Fee-payer relay: keeper markets from chain, quotes, buy and claim transactions, submit checks, faucet, account view |
+| [lib/demo.cjs](lib/demo.cjs) | Shared 6-minute demo market: open, status, settle with proof |
+| [app/api/](app/api) | `faucet`, `buy`, `claim`, `submit`, `account`, `prices`, `demo`, `demo/settle` routes |
 | [scripts/keeper.cjs](scripts/keeper.cjs) | `open`, `demo`, `settle`, `status` |
 | [scripts/build-odds.cjs](scripts/build-odds.cjs) | Writes `data/odds.json` |
 | [scripts/fair-value.cjs](scripts/fair-value.cjs) | Forecast odds per market |
@@ -134,7 +146,6 @@ Two fetches a few seconds apart gave the same sha256.
 
 - Keeper on a schedule (today it runs by hand).
 - Sell cover before the week ends, and provide liquidity, from the web app.
-- A public page for demo markets, so the settle → claim moment can be shown in the browser. Today a demo claim runs from the wallet panel only if the wallet bought into the demo market.
 - Settlements written by `keeper settle` for real (non-demo) weeks: the first is due Mon Dec 14, 06:00 UTC. The Check page shows the demo settlement onchain; the other records are dry runs.
 - Hosting (it runs locally today).
 
