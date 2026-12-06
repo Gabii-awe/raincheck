@@ -310,7 +310,7 @@ export default function DemoClient({ initial }) {
                   )
                 ) : (
                   <div className="demo-again">
-                    <p className="demo-note">{w?.conn ? "You didn’t hold cover in this round." : "Connect a wallet to take part in the next round."}</p>
+                    <p className="demo-note">{w?.conn ? "This wallet holds no cover in this round (or it was already claimed)." : "Connect a wallet to take part in the next round."}</p>
                     <button className="btn btn-ghost" disabled={busy === "start"} onClick={start}>
                       {busy === "start" ? "Opening…" : "Run it again"}
                     </button>
