@@ -17,7 +17,8 @@
     "fair": "node scripts/fair-value.cjs",
     "settle:dry-run": "node scripts/settle-dry-run.cjs",
     "devnet:setup": "node scripts/setup-devnet.cjs",
-    "keeper": "node scripts/keeper.cjs"
+    "keeper": "node scripts/keeper.cjs",
+    "traction": "node scripts/traction.cjs"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.2.2",

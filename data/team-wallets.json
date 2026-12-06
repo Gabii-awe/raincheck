@@ -1,0 +1,8 @@
+{
+  "note": "Our own test wallets, used while building (keeper scripts, local and live browser test wallets). Counted in 'all wallets', left out of 'outside the team'.",
+  "wallets": [
+    "DDKAjr7aCEiFyQjx7Zh8k8FSrHH6uqwE6fKbJESMqiaL",
+    "ArfxktQihP85R5GPPmD7QM8v6317j3L62mKsDqsqqrCB",
+    "RvdYUEQbG3pJnAeBjvjjdcDnku2cEYWsFxLeHrKkGtc"
+  ]
+}

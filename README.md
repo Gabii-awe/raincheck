@@ -2,6 +2,8 @@
 
 **Weather cover on Solana.** A farmer near Lilongwe can buy a payout that pays if next week stays dry. A trader in Harare can buy one that pays if the week is a heat wave. Prices come from the PREDICT pm-AMM. Settlement comes from public weather data that anyone can fetch again and check.
 
+**Try it: [raincheck-chi.vercel.app](https://raincheck-chi.vercel.app)** (Solana devnet, test dollars). Tap **Connect → Use a test wallet**, get 100 free tUSD, buy cover. No wallet app or SOL needed. Or open [**/demo**](https://raincheck-chi.vercel.app/demo) to watch a market open, settle from the weather data, and pay out in six minutes.
+
 Built for the Solana Foundation *Perps and Prediction Markets* hackathon (Dec 2026), PREDICT pm-AMM track.
 
 ## How a market works
@@ -11,15 +13,50 @@ Built for the Solana Foundation *Perps and Prediction Markets* hackathon (Dec 20
 3. **Live view = forecast.** Days already past come from the archive. The rest come from 31 GFS ensemble members. Fair value is the share of members whose week ends YES. When the pool price is far from this number, traders have a reason to trade.
 4. **Settlement = recomputable.** After the week ends (the next day, 06:00 UTC), the keeper fetches a fixed archive URL. It hashes the dates and values (not the raw response, which changes on every call), writes `raincheck v1 <market> <yes|no> value=<x> sha256=<hash>` in a memo, then resolves the market. Anyone can fetch the same URL, or the published snapshot, and check the hash and the outcome.
 
+## Why the pm-AMM
+
+Weather cover has three needs: a price at any moment, even when few people trade; a fixed payout the buyer knows before paying; and liquidity that stays safe to provide as the week runs out and the answer becomes obvious. The pm-AMM is the one design we found that meets all three:
+
+| Option | What goes wrong for weather cover |
+|---|---|
+| Order book | A dry-week market for one town has a handful of traders. Most of the time there is no one on the other side, so there is no price and no cover to buy. |
+| Parimutuel pool | The payout depends on how the pool ends up, so a farmer can't know what they are buying. Cover needs a known payout. |
+| Constant-product AMM (x·y=k) | Always quotes, but its liquidity stays the same until the end. As the week runs out and the forecast firms up, anyone who knows the answer drains the pool at a stale price. |
+| LMSR | Always quotes, but its depth is one number set at the start. It doesn't thin out as the answer becomes known, and the operator funds its worst-case loss upfront. |
+| **pm-AMM** | Always quotes, pays exactly 1 tUSD per winning token, and its depth falls as √(time left) ([Paradigm, 2024](https://www.paradigm.xyz/2024/11/pm-amm)). Liquidity providers lose at an even rate through the week instead of being drained on the last day. |
+
+What it makes possible here:
+
+- **Opening at the climate odds.** Each pool is seeded at the 30-year historical probability (`initialPriceBps`, a custom seed from 1–99%). The price starts at "what usually happens" and traders move it toward the forecast ([lib/keeper.cjs](lib/keeper.cjs), [lib/odds.cjs](lib/odds.cjs)).
+- **A fixed, quoted payout.** 10 tUSD of cover at a 31% price shows "≈ 30.52 tUSD if under 10 mm of rain" before you pay, and that is what you get ([lib/relay.cjs](lib/relay.cjs)).
+- **A pool that runs itself.** The 2% fee on the tUSD leg pays half to the market creator, our keeper, which helps fund opening the next week's markets.
+- **Short markets for the demo.** The same math runs a 6-minute market as well as a 7-day one, so [/demo](https://raincheck-chi.vercel.app/demo) shows the real pool, not a mock.
+
+The honest gap: daily rain is spiky and the pm-AMM's pricing assumes a smoother, bell-shaped outcome. Heat-week markets fit that model best. See [Data](#data).
+
+## Traction (read from the chain)
+
+`npm run traction` reads every market the keeper opened and counts wallets, trades, volume, fees and payouts from devnet transactions. It needs no key, so anyone can run it. `--users` lists each wallet, and `--write` saves the snapshot to [`data/traction.json`](data/traction.json). Our own test wallets are listed in [`data/team-wallets.json`](data/team-wallets.json) and shown apart ([lib/traction.cjs](lib/traction.cjs), [scripts/traction.cjs](scripts/traction.cjs)).
+
+Snapshot, Dec 6, 2026, 21:04 UTC, before sharing the link with testers:
+
+| | Wallets | Trades | Volume | Fees | Claims | Paid out |
+|---|---|---|---|---|---|---|
+| All wallets | 3 | 7 | 70.00 tUSD | 1.40 tUSD | 4 | 75.88 tUSD |
+| Outside the team | 0 | 0 | 0 | 0 | 0 | 0 |
+
+All 7 trades so far are ours, from building and testing. Run the command for the current numbers.
+
 ## What runs today
 
 All of these work offline or against free public APIs. No keys and no wallet are needed.
 
 ```bash
-npm test                                          # 25 tests, offline fixtures
+npm test                                          # 28 tests, offline fixtures
 npm run odds:build -- --weeks 2                   # data/odds.json from 30-year history
 npm run fair -- --all                             # forecast odds for every market in odds.json
 npm run settle:dry-run -- lilongwe-dry-2026-11-29 # settle a finished week, print the memo
+npm run traction                                  # users, trades, volume, fees from devnet
 ```
 
 ### Keeper (devnet)
@@ -50,6 +87,7 @@ tUSD ([lib/tusd.cjs](lib/tusd.cjs)) is our own devnet SPL token. The pm-AMM take
 | Open `lilongwe-dry-2026-12-07` at 2778 bps with 500 tUSD | [`3JA9j5…zj7Fc`](https://explorer.solana.com/tx/3JA9j5awzCiZEimU1qnG3NtnQpeVnw3nU9Z3TwLnZr7aFwkgUcNVNxFaRmtz9LhJj9VNDrYQqdQL61fPwrdzj7Fc?cluster=devnet) |
 | Buy 10 tUSD of cover from the web app (test wallet, 0 SOL) | [`4TrTrE…8xFGPk`](https://explorer.solana.com/tx/4TrTrEgCTDRFiN4pG4Kg9FRg38196hAW9xuDp8v4mjfGkQTqgRKomCiW2TJ3crkiREgqPh3p5LHbBaDuAr8xFGPk?cluster=devnet) |
 | Settle a demo market on Lilongwe Nov 23–29 (2.9 mm → YES): memo + `resolveMarket` in one transaction | [`2voMvE…STTU`](https://explorer.solana.com/tx/2voMvE5mzJveQY1wDEaEmxQbBo57ykiCEmEYFTxd9p47GhruaSKs4qFKeYLDDxhNeG7MhiqoSztV7UzZ3SC7STTU?cluster=devnet) |
+
 **Full cycle on one 6-minute demo market** (Lilongwe Nov 23–29, a wallet with 0 SOL through the relay):
 
 | Step | Transaction |
@@ -90,6 +128,8 @@ npm run dev        # http://localhost:3000
 - **Wallet** ([app/components/Wallet.jsx](app/components/Wallet.jsx)): connect sheet, balance, top-up, your cover, and Claim.
 - **Check a result** ([app/check/page.jsx](app/check/page.jsx)): settled weeks with their daily numbers. **Recompute in my browser** ([app/check/Recompute.jsx](app/check/Recompute.jsx)) checks the published snapshot against the fingerprint, then fetches the same Open-Meteo address from the visitor's browser and hashes it again.
 
+**Hosted** at [raincheck-chi.vercel.app](https://raincheck-chi.vercel.app) on Vercel, which deploys each push to `main`. The server reads the keeper key from the `KEEPER_SECRET` environment variable (the key file's JSON array), never from the repo ([lib/chain.cjs](lib/chain.cjs)). `uuid` is pinned to v11 under `rpc-websockets` in `package.json`, because v14 can't be `require()`d on Vercel's runtime.
+
 The history cache (`data/history/`, ~750 KB) is gitignored. Rebuild it with `npm run odds:fetch-history`.
 
 Example dry run on a real week (fetched Dec 6, 2026):
@@ -119,11 +159,13 @@ Two fetches a few seconds apart gave the same sha256.
 | [lib/keeper.cjs](lib/keeper.cjs) | Which markets to open and settle, and when |
 | [lib/relay.cjs](lib/relay.cjs) | Fee-payer relay: keeper markets from chain, quotes, buy and claim transactions, submit checks, faucet, account view |
 | [lib/demo.cjs](lib/demo.cjs) | Shared 6-minute demo market: open, status, settle with proof |
+| [lib/traction.cjs](lib/traction.cjs) | Classifies market transactions into trades and claims, totals users, volume, fees |
 | [app/api/](app/api) | `faucet`, `buy`, `claim`, `submit`, `account`, `prices`, `demo`, `demo/settle` routes |
 | [scripts/keeper.cjs](scripts/keeper.cjs) | `open`, `demo`, `settle`, `status` |
 | [scripts/build-odds.cjs](scripts/build-odds.cjs) | Writes `data/odds.json` |
 | [scripts/fair-value.cjs](scripts/fair-value.cjs) | Forecast odds per market |
 | [scripts/settle-dry-run.cjs](scripts/settle-dry-run.cjs) | Off-chain settlement, `--save` adds the record to `data/settlements.json` |
+| [scripts/traction.cjs](scripts/traction.cjs) | Reads devnet and prints traction; `--users`, `--write` |
 
 `lib/settle.cjs` uses Web Crypto (`crypto.subtle`), so the same file can run the Recompute check in a browser.
 
@@ -147,7 +189,6 @@ Two fetches a few seconds apart gave the same sha256.
 - Keeper on a schedule (today it runs by hand).
 - Sell cover before the week ends, and provide liquidity, from the web app.
 - Settlements written by `keeper settle` for real (non-demo) weeks: the first is due Mon Dec 14, 06:00 UTC. The Check page shows the demo settlement onchain; the other records are dry runs.
-- Hosting (it runs locally today).
 
 ## License
 
