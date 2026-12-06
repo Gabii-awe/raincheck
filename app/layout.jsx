@@ -69,7 +69,11 @@ export default function RootLayout({ children }) {
               <a href="https://open-meteo.com" target="_blank" rel="noreferrer">
                 Open-Meteo
               </a>
-              . Prices from the PREDICT pm-AMM on Solana.
+              . Prices from the PREDICT pm-AMM on Solana. Code on{" "}
+              <a href="https://github.com/Gabii-awe/raincheck" target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              .
             </p>
           </div>
         </footer>

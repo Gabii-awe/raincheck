@@ -2825,7 +2825,8 @@ canvas.rain {
 .nav-short {
   display: none;
 }
-@media (max-width: 640px) {
+/* Tablet widths: with a wallet connected the full nav no longer fits. */
+@media (max-width: 860px) {
   .nav-long,
   .site-header .nav-check {
     display: none;
@@ -2833,6 +2834,8 @@ canvas.rain {
   .nav-short {
     display: inline;
   }
+}
+@media (max-width: 640px) {
   .site-header .nav a {
     padding: 8px 10px;
   }
