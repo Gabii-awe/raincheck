@@ -1,0 +1,90 @@
+# The scheduled keeper: every hour it settles the weeks whose weather data is in,
+# prices the next two weeks from 30 years of history, opens markets for weeks
+# that haven't started, and commits the changed data files. Each push redeploys
+# the site on Vercel, so /check shows the new settlements.
+#
+# Needs the repository secret KEEPER_SECRET (the keeper key file's JSON array).
+# Optional: RPC_URL (a devnet RPC such as Helius; the public one is used otherwise).
+
+name: Keeper
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print what it would settle and open"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  keeper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KEEPER_SECRET: ${{ secrets.KEEPER_SECRET }}
+      RPC_URL: ${{ secrets.RPC_URL }}
+      DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check the keeper key is set
+        run: |
+          if [ -z "$KEEPER_SECRET" ]; then
+            echo "::error::Add the KEEPER_SECRET repository secret (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+
+      - name: Keeper balance and markets
+        run: node scripts/keeper.cjs status
+
+      - name: Settle weeks whose weather data is in
+        run: node scripts/keeper.cjs settle $DRY
+
+      - name: Restore 30 years of weather history
+        uses: actions/cache@v4
+        with:
+          path: data/history
+          key: history-1996-2025-v1
+
+      - name: Price the next two weeks
+        run: node scripts/build-odds.cjs --keep --weeks 2 $([ -f data/history/lusaka.json ] || echo --refetch)
+
+      - name: Open markets for weeks that haven't started
+        run: node scripts/keeper.cjs open $DRY
+
+      # Runs even if a step above failed, so a market that was settled or opened
+      # on chain is never lost from data/devnet.json.
+      - name: Commit what changed
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        run: |
+          git config user.name "Raincheck keeper"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/devnet.json data/settlements.json data/odds.json
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          settled=$(git diff --cached -U0 data/settlements.json | grep -c '^+ *"settledAt"' || true)
+          opened=$(git diff --cached -U0 data/devnet.json | grep -c '^+ *"openedTx"' || true)
+          git commit -m "Keeper: settled $settled, opened $opened"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

@@ -6,6 +6,9 @@
 // --from     first week start (default: the next Monday)
 // --weeks    how many consecutive weeks to price (default 4)
 // --refetch  re-download 30 years of daily history from Open-Meteo first
+// --keep     keep the weeks already in odds.json and add only new ones; writes
+//            nothing if every week is already there (the scheduled keeper uses this,
+//            so markets already opened keep the odds they were seeded at)
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -99,14 +102,31 @@ async function main() {
     }
   }
 
+  let all = markets;
+  if (process.argv.includes("--keep") && fs.existsSync(OUT)) {
+    const old = JSON.parse(fs.readFileSync(OUT, "utf8")).markets;
+    const have = new Set(old.map((m) => m.id));
+    const added = markets.filter((m) => !have.has(m.id));
+    if (!added.length) return console.log(`${path.relative(ROOT, OUT)} already has every week from ${from} (${weeks} weeks)`);
+    const townOrder = Object.keys(TOWNS);
+    const typeOrder = Object.keys(MARKET_TYPES);
+    all = old.concat(added).sort(
+      (a, b) =>
+        townOrder.indexOf(a.town) - townOrder.indexOf(b.town) ||
+        a.start.localeCompare(b.start) ||
+        typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type),
+    );
+    console.log(`adding ${added.map((m) => m.id).join(", ")}`);
+  }
+
   const out = {
     generatedAt: new Date().toISOString(),
     method: `7-day windows starting within ±${SPREAD_DAYS} days of the same calendar date, ${HISTORY_START.slice(0, 4)}–${HISTORY_END.slice(0, 4)}, Open-Meteo archive (ERA5-based reanalysis)`,
-    markets,
+    markets: all,
   };
   fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
 
-  console.log(`wrote ${path.relative(ROOT, OUT)} (${markets.length} markets)\n`);
+  console.log(`wrote ${path.relative(ROOT, OUT)} (${all.length} markets)\n`);
   console.log("market                          line        history      seed");
   for (const m of markets) {
     const line = `${m.type === "dry" ? "<" : ">"} ${m.threshold} ${m.unit}`;

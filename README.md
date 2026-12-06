@@ -71,6 +71,8 @@ npm run keeper -- status
 
 Every command takes `--dry-run`. Demo markets last 6 minutes because the pm-AMM rejects markets of 300 s or less, checked against the chain clock, which runs a few seconds ahead ([lib/keeper.cjs](lib/keeper.cjs)). Markets are seeded at their historical odds (`initialPriceBps`) with 500 tUSD of liquidity. They close at local midnight after the week's last day and settle from 06:00 UTC the next morning ([lib/keeper.cjs](lib/keeper.cjs)). Settlement puts the memo and `resolveMarket` in the **same transaction** ([scripts/keeper.cjs](scripts/keeper.cjs)), so an outcome can't land onchain without its fingerprint. Opened markets are listed in `data/devnet.json`.
 
+**On a schedule.** A GitHub Actions job runs the keeper every hour ([.github/workflows/keeper.yml](.github/workflows/keeper.yml)). It settles the weeks whose data is in, prices the next two weeks (`build-odds --keep` adds new weeks and leaves the odds of opened ones untouched), opens their markets, and commits the changed `data/*.json`. Each commit redeploys the site, so the Check page shows real settlements without anyone at a laptop. The key comes from the `KEEPER_SECRET` repository secret. Runs are listed in the repo's Actions tab.
+
 tUSD ([lib/tusd.cjs](lib/tusd.cjs)) is our own devnet SPL token. The pm-AMM takes any SPL mint as collateral, so we don't depend on a shared faucet that runs dry. The keeper holds the mint authority and pays the fees.
 
 ### Live on devnet (Dec 6, 2026)
@@ -186,9 +188,8 @@ Two fetches a few seconds apart gave the same sha256.
 
 ## Not built yet
 
-- Keeper on a schedule (today it runs by hand).
 - Sell cover before the week ends, and provide liquidity, from the web app.
-- Settlements written by `keeper settle` for real (non-demo) weeks: the first is due Mon Dec 14, 06:00 UTC. The Check page shows the demo settlement onchain; the other records are dry runs.
+- Settlements for real (non-demo) weeks: the scheduled keeper settles the first on Mon Dec 14 from 06:00 UTC. The Check page shows the demo settlement onchain; the other records are dry runs.
 
 ## License
 
