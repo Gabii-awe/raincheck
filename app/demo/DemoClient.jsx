@@ -130,7 +130,7 @@ export default function DemoClient({ initial }) {
   }, []);
   const wRef = useRef(w);
   wRef.current = w;
-  const closed = left <= -6;
+  const closed = left <= -8; // the server settles from close + 5 s; leave room for clock drift
   useEffect(() => {
     const due = (s.phase === "open" && closed) || s.phase === "closed" || (s.phase === "settled" && !proof);
     if (!due || !s.address || settleTried.current === s.address) return;
