@@ -2198,8 +2198,8 @@ canvas.rain {
 .btn-buy {
   color: #140904;
   font-weight: 700;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 70%, white), var(--accent));
-  box-shadow: 0 10px 30px -12px var(--accent);
+  background: var(--accent-grad);
+  box-shadow: 0 10px 30px -12px rgba(255, 107, 53, 0.7);
 }
 .btn-buy:hover:not(:disabled) {
   filter: brightness(1.06);
