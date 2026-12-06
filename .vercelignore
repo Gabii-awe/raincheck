@@ -1,0 +1,4 @@
+keys/
+.env*
+*-wallet.json
+data/history/
