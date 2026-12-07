@@ -4,6 +4,8 @@
 
 **Try it: [raincheck-chi.vercel.app](https://raincheck-chi.vercel.app)** (Solana devnet, test dollars). Tap **Connect → Use a test wallet**, get 100 free tUSD, buy cover. No wallet app or SOL needed. Or open [**/demo**](https://raincheck-chi.vercel.app/demo) to watch a market open, settle from the weather data, and pay out in six minutes.
 
+**Watch:** [▶ 2-minute demo](https://drive.google.com/file/d/1niaw9eMOszEuLo6ug9kID0IIxQlmKV0O/view) · [3½-minute technical walkthrough](https://drive.google.com/file/d/1Fo7uoqL12YuJUHzQ-fGUbVutgTPoGOPq/view)
+
 Built for the Solana Foundation *Perps and Prediction Markets* hackathon (Dec 2026), PREDICT pm-AMM track.
 
 ## How a market works
@@ -38,14 +40,14 @@ The honest gap: daily rain is spiky and the pm-AMM's pricing assumes a smoother,
 
 `npm run traction` reads every market the keeper opened and counts wallets, trades, volume, fees and payouts from devnet transactions. It needs no key, so anyone can run it. `--users` lists each wallet, and `--write` saves the snapshot to [`data/traction.json`](data/traction.json). Our own test wallets are listed in [`data/team-wallets.json`](data/team-wallets.json) and shown apart ([lib/traction.cjs](lib/traction.cjs), [scripts/traction.cjs](scripts/traction.cjs)).
 
-Snapshot, Dec 6, 2026, 21:04 UTC, before sharing the link with testers:
+Snapshot, Dec 7, 2026, 13:03 UTC:
 
 | | Wallets | Trades | Volume | Fees | Claims | Paid out |
 |---|---|---|---|---|---|---|
-| All wallets | 3 | 7 | 70.00 tUSD | 1.40 tUSD | 4 | 75.88 tUSD |
-| Outside the team | 0 | 0 | 0 | 0 | 0 | 0 |
+| All wallets | 7 | 14 | 140.00 tUSD | 2.80 tUSD | 7 | 132.80 tUSD |
+| Outside the team | 1 | 1 | 10.00 tUSD | 0.20 tUSD | 0 | 0 |
 
-All 7 trades so far are ours, from building and testing. Run the command for the current numbers.
+13 of the 14 trades are ours, from building, testing and recording the demo video. The first outside tester bought cover on a weekly market on Dec 7. Run the command for the current numbers.
 
 ## What runs today
 

@@ -1,53 +1,53 @@
 {
-  "at": "2026-12-06T21:03:55.957Z",
+  "at": "2026-12-07T13:03:03.502Z",
   "cluster": "devnet",
   "markets": {
-    "total": 18,
+    "total": 21,
     "weekly": 12,
-    "demo": 6
+    "demo": 9
   },
   "all": {
-    "users": 3,
-    "trades": 7,
-    "volume": 70,
-    "fees": 1.4,
-    "claims": 4,
-    "paidOut": 75.88
+    "users": 7,
+    "trades": 14,
+    "volume": 140,
+    "fees": 2.8,
+    "claims": 7,
+    "paidOut": 132.8
   },
   "outsideTeam": {
-    "users": 0,
-    "trades": 0,
-    "volume": 0,
-    "fees": 0,
+    "users": 1,
+    "trades": 1,
+    "volume": 10,
+    "fees": 0.2,
     "claims": 0,
     "paidOut": 0
   },
   "weekly": {
     "all": {
-      "users": 3,
-      "trades": 3,
-      "volume": 30,
-      "fees": 0.6,
+      "users": 7,
+      "trades": 7,
+      "volume": 70,
+      "fees": 1.4,
       "claims": 0,
       "paidOut": 0
     },
     "outsideTeam": {
-      "users": 0,
-      "trades": 0,
-      "volume": 0,
-      "fees": 0,
+      "users": 1,
+      "trades": 1,
+      "volume": 10,
+      "fees": 0.2,
       "claims": 0,
       "paidOut": 0
     }
   },
   "demo": {
     "all": {
-      "users": 3,
-      "trades": 4,
-      "volume": 40,
-      "fees": 0.8,
-      "claims": 4,
-      "paidOut": 75.88
+      "users": 4,
+      "trades": 7,
+      "volume": 70,
+      "fees": 1.4,
+      "claims": 7,
+      "paidOut": 132.8
     },
     "outsideTeam": {
       "users": 0,
