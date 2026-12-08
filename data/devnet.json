@@ -184,6 +184,72 @@
         "tx": "2xVoxESkiw9r7n8j8hyVvt7SSxSTPcaqDkZwjb6sNoqTuYwNTKJm8NXPiR7ArtY9gkGDYtavukAU82etC76mhsyp",
         "at": "2026-12-06T18:33:19.982Z"
       }
+    },
+    "dSrPStbWDuHdYS3eTdPbdYZoK9o966uuwVbUg1ykrUv": {
+      "id": "lilongwe-dry-2026-12-21",
+      "marketId": 241811964265286,
+      "threshold": 10,
+      "initialPriceBps": 1320,
+      "seedTusd": 500,
+      "closeTs": 1798408800,
+      "openedTx": "4iJR4vrfcvKs3EnYux1DFjbH4EvKwSz1BnTdANuVm3DrmmD5iVswBRH4GJdTD7X8BNLuVuA6APB5Bvhb7WHhLqxL",
+      "demo": false,
+      "resolved": null
+    },
+    "21io2qnPMUf7gZCwiq1xKqDR2Cs5vB3qYt2PvvgsnWrb": {
+      "id": "lilongwe-heat-2026-12-21",
+      "marketId": 136466333103412,
+      "threshold": 30,
+      "initialPriceBps": 940,
+      "seedTusd": 500,
+      "closeTs": 1798408800,
+      "openedTx": "3zADB2DWCzu4Jhm5Vi3rKjSu7q7ucx96ov7zxygGNn48PkSuma25tmVFg1cYjx1Rc3TWHWazJfCWPn67KHddwhYw",
+      "demo": false,
+      "resolved": null
+    },
+    "HtGfBE2JiGCYaM7FUpzSVRCN4CHxcHX8SF1dRvWRUn3": {
+      "id": "harare-dry-2026-12-21",
+      "marketId": 166393359698165,
+      "threshold": 10,
+      "initialPriceBps": 1655,
+      "seedTusd": 500,
+      "closeTs": 1798408800,
+      "openedTx": "CcwkKRhZggFD8HYYGsKCEcb3nTH2nWRx2NsqF3WjAHS3dtFmuNuXKu32gxwNyn4bSm2s3bdMAfWtwGoPfa9Cqc3",
+      "demo": false,
+      "resolved": null
+    },
+    "7X5zzRVv3tVS7CtqRu2JzLGCdkazjkDC7kwt8TD7SaSM": {
+      "id": "harare-heat-2026-12-21",
+      "marketId": 245461871797052,
+      "threshold": 27.2,
+      "initialPriceBps": 962,
+      "seedTusd": 500,
+      "closeTs": 1798408800,
+      "openedTx": "4uU3XW7rRCuxvmVBKhuLbL68SsCrPs3jFvTV9SLcFX5USALyAenEUmBGmtfcns4Aw2cBvzcn6GFpFMNLhBALNUf4",
+      "demo": false,
+      "resolved": null
+    },
+    "HJCY5bfaxE4u7bPaoTs45qXLN7WDNAcS6Q1Ruufw3s4d": {
+      "id": "lusaka-dry-2026-12-21",
+      "marketId": 152211870030530,
+      "threshold": 10,
+      "initialPriceBps": 470,
+      "seedTusd": 500,
+      "closeTs": 1798408800,
+      "openedTx": "3UCwU5j2vybrkXc6ZDPXJ3jjcxsEVW5XSTu9immcLqMrSqk1tpmYb7nCRftyrzvYKqGYnfWsr6vX9PHbPs6vEhsX",
+      "demo": false,
+      "resolved": null
+    },
+    "631UmcBbhVzMczxgBFqqyFnGEuzSaozAQ7VCAxFZLbhW": {
+      "id": "lusaka-heat-2026-12-21",
+      "marketId": 198020584381340,
+      "threshold": 28.4,
+      "initialPriceBps": 1007,
+      "seedTusd": 500,
+      "closeTs": 1798408800,
+      "openedTx": "2emgRwpJV22sKsVdTj9JgNyM9VzpjV8kzLTBRTiPMnaPSGqcP6np1ouK2jZoZ9eB1DpogkJ5jLV1pVk7snWfbxw5",
+      "demo": false,
+      "resolved": null
     }
   },
   "keeper": "7DCSDrErcjPSj52y5VJAA5z5X14g6excCfUQL8e91EJ3",
