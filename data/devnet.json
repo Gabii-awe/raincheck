@@ -11,7 +11,13 @@
       "closeTs": 1797199200,
       "openedTx": "3JA9j5awzCiZEimU1qnG3NtnQpeVnw3nU9Z3TwLnZr7aFwkgUcNVNxFaRmtz9LhJj9VNDrYQqdQL61fPwrdzj7Fc",
       "demo": false,
-      "resolved": null
+      "resolved": {
+        "outcome": "no",
+        "value": 35,
+        "sha256": "0b7567a24c148141be34dd804059f877c45307352fec1ec5afb36d2bdc672ee7",
+        "tx": "2cfQw4DoA662HpbQn2njPhTuwFqtg4ipWfCgcjC5XoXqKWZnToZ1RJTdsw4Fs2K4VzNH2FqcRBduXzHoaWMKT27X",
+        "at": "2026-12-14T22:43:47.650Z"
+      }
     },
     "HtyDGSnNxadzzJtVVeruDCHcxbT1qd4dTrA1SboM5z8W": {
       "id": "lilongwe-heat-2026-12-07",
@@ -22,7 +28,13 @@
       "closeTs": 1797199200,
       "openedTx": "3C3dFMjtt4Z3mNMSm6ceLXvhszw7bvEsYU3gpHXjxdA7FDigYbzTA39WjytzF4LnNH7bQbQnFC4fYqPXpYHtDesh",
       "demo": false,
-      "resolved": null
+      "resolved": {
+        "outcome": "no",
+        "value": 28.04,
+        "sha256": "65bf9d60cf034453a869a59b1c337710f9f447ece3269545b84dfec6c0c54892",
+        "tx": "SYtAo6z9wUvXUsVGxd7e12RFRzAVfaM2yj18dzAammLVnUbWTWNC7LE6NhK4wFxXJfiFELyG6AzayinVagcGrEH",
+        "at": "2026-12-14T22:43:48.621Z"
+      }
     },
     "D5bzfvDH1JXPPDLR8wr7AWU9DQ56KrA4cGLYHAVXzwCb": {
       "id": "lilongwe-dry-2026-12-14",
@@ -55,7 +67,13 @@
       "closeTs": 1797199200,
       "openedTx": "3W572t1e2JZy5rhDHNJ2c2itdn2NCsXxTiV5NT9ZmYELctV6TDmv12AxVQCa7zeEtyKayEgex1WZXzCu9CCpaF6w",
       "demo": false,
-      "resolved": null
+      "resolved": {
+        "outcome": "yes",
+        "value": 7.9,
+        "sha256": "193dba0cdefed5fc164b4795028d92d0ae81485ff8a6779f0f5899677f1bc2cc",
+        "tx": "2nCxRmqtLWgr79K4nXkFhSr3mRHZaf75BC7XLzHkXz9afNz5mdPdym693A7NHCofYsRSCu6PERYfdbWqWxZbE8ag",
+        "at": "2026-12-14T22:43:49.669Z"
+      }
     },
     "BnwddJm9oCAkAHERzdbH8uG4HmAPNiEXe1gXpXiFbhyt": {
       "id": "harare-heat-2026-12-07",
@@ -66,7 +84,13 @@
       "closeTs": 1797199200,
       "openedTx": "39rEcrUEHEYtpDhGJuqPigBkfGHwzbSvYNzAzs6BMGujhgvVyBpmnjopR67xZAdwrMyqePFcNQjKNWoJrbvCcHLp",
       "demo": false,
-      "resolved": null
+      "resolved": {
+        "outcome": "no",
+        "value": 26.91,
+        "sha256": "8c9d646914c005a352f1c7577710d56b6daac3ff4735de9cee06d8cb43322460",
+        "tx": "5Df8MXwpHfbiebxKrCKKuYa5KtHW9DH6wJztJnaspCgmjfqpSbATMSLtVv4CbpSfrUA6cuCKEoNvhEs9YMkwj1js",
+        "at": "2026-12-14T22:43:50.630Z"
+      }
     },
     "GVEy2CufpFs5H6vGSnoUjSq3cf5gHRJAYgZusjGgmoz6": {
       "id": "harare-dry-2026-12-14",
@@ -99,7 +123,13 @@
       "closeTs": 1797199200,
       "openedTx": "5CH4ZCUUCa55RZ2MT8HJc4WuQfKzBpgjoYwPtyzZurFtXQih9mdbXNkPRMP7XqRqKyjkyEh4uSqLu6163yonzwzA",
       "demo": false,
-      "resolved": null
+      "resolved": {
+        "outcome": "no",
+        "value": 12.1,
+        "sha256": "401e3fd8128cd483846e91eec6b901e0ebaaebd7fdf01c64928103fed1a2d798",
+        "tx": "3C6LWNk1XkMpnsJfoiXoUTz11RG4Hr6mswnTQTaKTcL7UL9uJ8CAkuAmTwVnsCtEKZKtLJHHcxApZyhbGGJouRSa",
+        "at": "2026-12-14T22:43:51.614Z"
+      }
     },
     "F32dxwYrPapxR8hwqMFBQ97UKD8H57uDNkAtPSMcGx9B": {
       "id": "lusaka-heat-2026-12-07",
@@ -110,7 +140,13 @@
       "closeTs": 1797199200,
       "openedTx": "5XBGDU26tg1msvDUuyEVS5y7ZmB671xT5TuLPma2f9NLed9uFhdt9PZvFkebBkgHfRxeWdefu5mP8QjvHHSsYtnL",
       "demo": false,
-      "resolved": null
+      "resolved": {
+        "outcome": "no",
+        "value": 27.54,
+        "sha256": "955192e78a957f652ed2f99ae04c3fe65c5d45872d7adad56a791a7d17f1367d",
+        "tx": "4vb7Zut9nUczp17Xi5M8Cbf4BFNXY3aC9UFjs4pwkpxcwYiK5LRZppZfsXX25AfJW179wPfMRtd58TyF9VecL1pS",
+        "at": "2026-12-14T22:43:52.607Z"
+      }
     },
     "5GNz32QZih1SXeetMHQofonQSUVG688HkzFAYTmZL6w7": {
       "id": "lusaka-dry-2026-12-14",
