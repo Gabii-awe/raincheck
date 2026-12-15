@@ -286,6 +286,61 @@
       "openedTx": "2emgRwpJV22sKsVdTj9JgNyM9VzpjV8kzLTBRTiPMnaPSGqcP6np1ouK2jZoZ9eB1DpogkJ5jLV1pVk7snWfbxw5",
       "demo": false,
       "resolved": null
+    },
+    "4FYCUDfbdY7CuhFUpy83t56GL9JtrQt9d8GyPv98kXDR": {
+      "id": "lilongwe-dry-2026-12-28",
+      "marketId": 169202845792832,
+      "threshold": 10,
+      "initialPriceBps": 1104,
+      "seedTusd": 500,
+      "closeTs": 1799013600,
+      "openedTx": "3bbXgmJcGt3ub8JAyZy2xUZYZWMMr3miGYceKkfWjw4vnRMq6HG3wQNvj9xxcoGbrDtP7B1GaGbsbuK3QoHDtXK1",
+      "demo": false,
+      "resolved": null
+    },
+    "3vtMRjS4qkaCLpzGCV4uFQvW3b8KSEkiTHuUfxBVbvHK": {
+      "id": "lilongwe-heat-2026-12-28",
+      "marketId": 208149867140558,
+      "threshold": 29,
+      "initialPriceBps": 1014,
+      "seedTusd": 500,
+      "closeTs": 1799013600,
+      "openedTx": "5WdSTJazvtWnweXoM2tUMuf2fg1GdFLucisuvBS2SB8XtzwSHg6bMhScDPGBsZpB5Tk2z7X51ckhopiGdCpjwhYn",
+      "demo": false,
+      "resolved": null
+    },
+    "Emiug25HvAjotp9QUbZE82rqmr2xgt6tEY91a9STzbV1": {
+      "id": "harare-dry-2026-12-28",
+      "marketId": 37289435592572,
+      "threshold": 10,
+      "initialPriceBps": 1937,
+      "seedTusd": 500,
+      "closeTs": 1799013600,
+      "openedTx": "4t3Uw74q46csEgq6z7mfNHktsws5TygoLDucUYC9KFEbNdU4JzMTUiagopNV86ngaZLfPL3hsFa3mkmoiXsYEAaL",
+      "demo": false,
+      "resolved": null
+    },
+    "GDpdVtKqYJv8i6sJ2PhWRBWHc987ZfhdSNXttrhBdZtd": {
+      "id": "harare-heat-2026-12-28",
+      "marketId": 81713777235833,
+      "threshold": 27,
+      "initialPriceBps": 1059,
+      "seedTusd": 500,
+      "closeTs": 1799013600,
+      "openedTx": "2cyKcsjpqxRg4Lwjso28PnyFDXWHWaKhvLtvQdqqiZEjbTNSoJndWRKP1DmHX6gnyM1qXKRTwJwJW9ouCGmkCxcs",
+      "demo": false,
+      "resolved": null
+    },
+    "9Eu29zuKUkuht1j24rFk5LgrzcztHyi5ntBimZb4xbW7": {
+      "id": "lusaka-dry-2026-12-28",
+      "marketId": 99481230033933,
+      "threshold": 10,
+      "initialPriceBps": 450,
+      "seedTusd": 500,
+      "closeTs": 1799013600,
+      "openedTx": "45F6qga4TsS1Q1AKi53a8BzrnwWPAog7KrPwXCzUzuWq8vowf6sXWokXiDqZsEUY7U7L89AU2qVvAddDiCREjtFK",
+      "demo": false,
+      "resolved": null
     }
   },
   "keeper": "7DCSDrErcjPSj52y5VJAA5z5X14g6excCfUQL8e91EJ3",
