@@ -32,6 +32,19 @@ function arg(name, fallback) {
 }
 
 const iso = (ts) => new Date(ts * 1000).toISOString().replace(".000", "");
+const sol = (lamports) => `${(lamports / 1e9).toFixed(4)} SOL`;
+
+// A GitHub Actions annotation when running there, a plain line otherwise.
+function annotate(level, msg) {
+  console.log(process.env.GITHUB_ACTIONS ? `::${level}::${msg}` : `${level}: ${msg}`);
+}
+
+function lowSolMessage(address, balance, needed) {
+  return (
+    `keeper has ${sol(balance)}; ${needed} market(s) to open need ${sol(needed * keeper.OPEN_COST_LAMPORTS)} ` +
+    `plus a ${sol(keeper.RESERVE_LAMPORTS)} reserve. Send devnet SOL to ${address} (${keeper.FAUCET_URL})`
+  );
+}
 
 function setup() {
   const state = chain.loadState();
@@ -45,10 +58,22 @@ async function openMarkets(plans) {
   if (!plans.length) return console.log("nothing to open");
   if (DRY) {
     for (const p of plans) console.log(`would open ${p.name}  seed ${p.initialPriceBps} bps  ${p.depositUsdc} tUSD  closes ${iso(p.closeTs)}`);
+    const { keeper: address } = chain.loadState();
+    const balance = await chain.connection().getBalance(new PublicKey(address));
+    if (keeper.affordableOpens(balance) < plans.length) annotate("warning", lowSolMessage(address, balance, plans.length));
     return;
   }
-  const { state, pm } = setup();
-  for (const p of plans) {
+  const { state, conn, kp, pm } = setup();
+  // Each market costs rent the pm-AMM never returns. Check before every send so
+  // a dry keeper stops cleanly with the reason, instead of failing in simulation
+  // and spending the reserve that settlements and the buy relay need.
+  for (const [i, p] of plans.entries()) {
+    const balance = await conn.getBalance(kp.publicKey);
+    if (keeper.affordableOpens(balance) < 1) {
+      annotate("error", `stopped before ${p.name}: ${lowSolMessage(kp.publicKey.toBase58(), balance, plans.length - i)}`);
+      process.exitCode = 1;
+      return;
+    }
     // Recompute the duration right before sending so the close time stays on the week boundary.
     const durationSecs = p.demo ? p.durationSecs : p.closeTs - Math.floor(Date.now() / 1000);
     const r = await pm.send.createMarket({
@@ -108,9 +133,16 @@ async function settleDue() {
   }
 }
 
-function status() {
+async function status() {
   const state = chain.loadState();
   console.log(`keeper ${state.keeper ?? "(not set up)"}  tUSD ${state.collateralMint ?? "(no mint)"}`);
+  if (state.keeper) {
+    const balance = await chain.connection().getBalance(new PublicKey(state.keeper));
+    const opens = keeper.affordableOpens(balance);
+    console.log(`balance ${sol(balance)}: enough for ${opens} market(s) after the ${sol(keeper.RESERVE_LAMPORTS)} reserve`);
+    // Six markets open each week; warn when less than two weeks are left.
+    if (opens < 12) annotate("warning", `keeper SOL runs low: ${sol(balance)}, ${opens} market(s) left. Send devnet SOL to ${state.keeper} (${keeper.FAUCET_URL})`);
+  }
   const entries = Object.entries(state.markets || {});
   if (!entries.length) return console.log("no markets opened yet");
   for (const [pda, m] of entries) {

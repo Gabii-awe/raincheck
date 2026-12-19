@@ -4,6 +4,15 @@ const keeper = require("../lib/keeper.cjs");
 const { memoIx, MEMO_PROGRAM_ID } = require("../lib/chain.cjs");
 const { Keypair } = require("@solana/web3.js");
 
+test("affordableOpens keeps the reserve and counts whole markets", () => {
+  const { affordableOpens, RESERVE_LAMPORTS: R, OPEN_COST_LAMPORTS: C } = keeper;
+  assert.equal(affordableOpens(24_475_875), 0); // the balance that stalled the keeper on Dec 15
+  assert.equal(affordableOpens(R + C - 1), 0);
+  assert.equal(affordableOpens(R + C), 1);
+  assert.equal(affordableOpens(R + 6 * C + 5), 6);
+  assert.equal(affordableOpens(1_000_000_000), 31);
+});
+
 const odds = {
   markets: [
     { id: "lilongwe-dry-2026-11-23", town: "lilongwe", type: "dry", threshold: 10, start: "2026-11-23", end: "2026-11-29", initialPriceBps: 3378 },
