@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T16:50:19.234Z",
+  "generatedAt": "2026-12-22T01:28:04.468Z",
   "method": "7-day windows starting within ±7 days of the same calendar date, 1996–2025, Open-Meteo archive (ERA5-based reanalysis)",
   "markets": [
     {
@@ -519,6 +519,90 @@
           5,
           1,
           2
+        ],
+        "openEnded": false
+      }
+    },
+    {
+      "id": "lilongwe-dry-2027-01-04",
+      "town": "lilongwe",
+      "townName": "Lilongwe",
+      "type": "dry",
+      "threshold": 10,
+      "unit": "mm",
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "historical": {
+        "p": 0.061,
+        "yes": 27,
+        "n": 446
+      },
+      "initialPriceBps": 605,
+      "histogram": {
+        "start": 0,
+        "width": 5,
+        "counts": [
+          7,
+          20,
+          20,
+          11,
+          23,
+          33,
+          40,
+          50,
+          44,
+          40,
+          31,
+          27,
+          23,
+          16,
+          11,
+          6,
+          4,
+          11,
+          4,
+          2,
+          23
+        ],
+        "openEnded": true
+      }
+    },
+    {
+      "id": "lilongwe-heat-2027-01-04",
+      "town": "lilongwe",
+      "townName": "Lilongwe",
+      "type": "heat",
+      "threshold": 27.7,
+      "unit": "°C",
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "historical": {
+        "p": 0.096,
+        "yes": 43,
+        "n": 446
+      },
+      "initialPriceBps": 964,
+      "histogram": {
+        "start": 23,
+        "width": 0.5,
+        "counts": [
+          9,
+          9,
+          15,
+          39,
+          46,
+          73,
+          96,
+          83,
+          26,
+          14,
+          7,
+          12,
+          9,
+          4,
+          3,
+          0,
+          1
         ],
         "openEnded": false
       }
@@ -1067,6 +1151,96 @@
       }
     },
     {
+      "id": "harare-dry-2027-01-04",
+      "town": "harare",
+      "townName": "Harare",
+      "type": "dry",
+      "threshold": 10,
+      "unit": "mm",
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "historical": {
+        "p": 0.195,
+        "yes": 87,
+        "n": 446
+      },
+      "initialPriceBps": 1951,
+      "histogram": {
+        "start": 0,
+        "width": 5,
+        "counts": [
+          48,
+          39,
+          19,
+          16,
+          15,
+          17,
+          24,
+          26,
+          24,
+          11,
+          8,
+          17,
+          17,
+          17,
+          16,
+          14,
+          14,
+          22,
+          9,
+          15,
+          58
+        ],
+        "openEnded": true
+      }
+    },
+    {
+      "id": "harare-heat-2027-01-04",
+      "town": "harare",
+      "townName": "Harare",
+      "type": "heat",
+      "threshold": 26.5,
+      "unit": "°C",
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "historical": {
+        "p": 0.101,
+        "yes": 45,
+        "n": 446
+      },
+      "initialPriceBps": 1009,
+      "histogram": {
+        "start": 20,
+        "width": 0.5,
+        "counts": [
+          3,
+          2,
+          4,
+          5,
+          7,
+          29,
+          41,
+          47,
+          65,
+          71,
+          58,
+          32,
+          37,
+          17,
+          6,
+          3,
+          5,
+          0,
+          6,
+          2,
+          2,
+          2,
+          2
+        ],
+        "openEnded": false
+      }
+    },
+    {
       "id": "lusaka-dry-2026-11-23",
       "town": "lusaka",
       "townName": "Lusaka",
@@ -1598,6 +1772,87 @@
           1,
           1,
           2
+        ],
+        "openEnded": false
+      }
+    },
+    {
+      "id": "lusaka-dry-2027-01-04",
+      "town": "lusaka",
+      "townName": "Lusaka",
+      "type": "dry",
+      "threshold": 10,
+      "unit": "mm",
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "historical": {
+        "p": 0.04,
+        "yes": 18,
+        "n": 446
+      },
+      "initialPriceBps": 404,
+      "histogram": {
+        "start": 0,
+        "width": 5,
+        "counts": [
+          5,
+          13,
+          16,
+          16,
+          19,
+          23,
+          32,
+          34,
+          26,
+          25,
+          38,
+          36,
+          42,
+          21,
+          15,
+          14,
+          8,
+          10,
+          11,
+          9,
+          33
+        ],
+        "openEnded": true
+      }
+    },
+    {
+      "id": "lusaka-heat-2027-01-04",
+      "town": "lusaka",
+      "townName": "Lusaka",
+      "type": "heat",
+      "threshold": 26.8,
+      "unit": "°C",
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "historical": {
+        "p": 0.103,
+        "yes": 46,
+        "n": 446
+      },
+      "initialPriceBps": 1031,
+      "histogram": {
+        "start": 23,
+        "width": 0.5,
+        "counts": [
+          8,
+          46,
+          49,
+          73,
+          86,
+          92,
+          35,
+          19,
+          15,
+          8,
+          8,
+          1,
+          5,
+          1
         ],
         "openEnded": false
       }
