@@ -70,8 +70,10 @@ async function openMarkets(plans) {
   for (const [i, p] of plans.entries()) {
     const balance = await conn.getBalance(kp.publicKey);
     if (keeper.affordableOpens(balance) < 1) {
-      annotate("error", `stopped before ${p.name}: ${lowSolMessage(kp.publicKey.toBase58(), balance, plans.length - i)}`);
-      process.exitCode = 1;
+      // Low SOL is a refill to do, not a fault. On the schedule it's a warning, so
+      // GitHub doesn't email a failure every run; by hand it still exits 1.
+      annotate("warning", `stopped before ${p.name}: ${lowSolMessage(kp.publicKey.toBase58(), balance, plans.length - i)}`);
+      if (!process.env.GITHUB_ACTIONS) process.exitCode = 1;
       return;
     }
     // Recompute the duration right before sending so the close time stays on the week boundary.
