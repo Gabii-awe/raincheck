@@ -1,7 +1,8 @@
-# The scheduled keeper: every hour it settles the weeks whose weather data is in,
-# prices the next two weeks from 30 years of history, opens markets for weeks
-# that haven't started, and commits the changed data files. Each push redeploys
-# the site on Vercel, so /check shows the new settlements.
+# The scheduled keeper, winding down: it settles the weeks that are still open and
+# commits the result (each push redeploys the site). It no longer opens markets.
+# Once every market is settled it disables this workflow, so the schedule stops.
+# To bring it back: restore the price and open steps from git history, then run
+# `gh workflow enable keeper.yml`.
 #
 # Needs the repository secret KEEPER_SECRET (the keeper key file's JSON array).
 # Optional: RPC_URL (a devnet RPC such as Helius; the public one is used otherwise).
@@ -14,12 +15,13 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Only print what it would settle and open"
+        description: "Only print what it would settle"
         type: boolean
         default: false
 
 permissions:
   contents: write
+  actions: write # to disable this workflow when the last market is settled
 
 concurrency:
   group: keeper
@@ -61,18 +63,6 @@ jobs:
       - name: Settle weeks whose weather data is in
         run: node scripts/keeper.cjs settle $DRY
 
-      - name: Restore 30 years of weather history
-        uses: actions/cache@v4
-        with:
-          path: data/history
-          key: history-1996-2025-v1
-
-      - name: Price the next two weeks
-        run: node scripts/build-odds.cjs --keep --weeks 2 $([ -f data/history/lusaka.json ] || echo --refetch)
-
-      - name: Open markets for weeks that haven't started
-        run: node scripts/keeper.cjs open $DRY
-
       # Runs even if a step above failed, so a market that was settled or opened
       # on chain is never lost from data/devnet.json.
       - name: Commit what changed
@@ -93,3 +83,16 @@ jobs:
             sleep 5
           done
           exit 1
+
+      # Only after the settlements above are committed.
+      - name: Stop the schedule once every market is settled
+        if: ${{ success() && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(node -p 'Object.values(require("./data/devnet.json").markets).filter((m) => !m.resolved).length')
+          echo "$left market(s) left to settle"
+          if [ "$left" = "0" ]; then
+            gh workflow disable keeper.yml --repo "$GITHUB_REPOSITORY"
+            echo "::notice::Every market is settled: keeper schedule turned off"
+          fi
